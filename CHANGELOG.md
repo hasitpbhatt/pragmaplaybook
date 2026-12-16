@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - VERSION bumped to 1.0.1
+- `pr-review`: added "Submitting the PR (repo requirements)" covering the target repo's template and CONTRIBUTING, AI policy and disclosure, demo proof, honest checkboxes, and lean human descriptions, with matching rationalizations, red flags, and verification items
 
 
 ### Added

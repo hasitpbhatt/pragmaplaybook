@@ -1,6 +1,6 @@
 ---
 name: pr-review
-description: Review a pull request, diff, patch, or branch before it merges, whether a human, another agent, or you wrote it, and report only findings that are real, provable, and caused by the change. Use whenever the user asks to review, audit, sanity-check, or approve code changes (even a pasted diff), asks "is this safe to merge?", or when you are about to call your own code change done. Covers design, correctness, security, performance, tests, and repo fit, scaled to the risk of the change. Not for writing new code, reviewing design docs or RFCs, or auditing a whole codebase.
+description: Review a pull request, diff, patch, or branch before it merges, whether a human, another agent, or you wrote it, and report only findings that are real, provable, and caused by the change. Use whenever the user asks to review, audit, sanity-check, or approve code changes (even a pasted diff), asks "is this safe to merge?", or when you are about to call your own code change done. Covers design, correctness, security, performance, tests, and repo fit, scaled to the risk of the change, plus what a target repo requires before you submit a PR (template, CONTRIBUTING, AI policy, proof). Not for writing new code, reviewing design docs or RFCs, or auditing a whole codebase.
 ---
 
 # PR Review
@@ -11,7 +11,7 @@ Find the defects that cause incidents and the complexity that makes the next cha
 
 ## When to Use
 
-Use whenever the user asks to review, audit, sanity-check, or approve code changes (even a pasted diff), asks "is this safe to merge?", or when you are about to call your own code change done. Covers design, correctness, security, performance, tests, and repo fit, scaled to the risk of the change. Not for writing new code, reviewing design docs or RFCs, or auditing a whole codebase.
+Use whenever the user asks to review, audit, sanity-check, or approve code changes (even a pasted diff), asks "is this safe to merge?", or when you are about to call your own code change done. Covers design, correctness, security, performance, tests, and repo fit, scaled to the risk of the change. Also use it when you are about to open or update a PR against another repo, especially open source: the target repo's template, CONTRIBUTING, AI policy, and proof requirements decide whether it gets merged. Not for writing new code, reviewing design docs or RFCs, or auditing a whole codebase.
 
 ## Scale effort to risk
 
@@ -94,6 +94,10 @@ Before sending, check yourself: every finding has a location, trigger, and evide
 | Hand-edited lockfile, unvetted new dependency, or bulk version bump with no changelog review | Introduces untrusted changes that may cause outages |
 | Complexity with a nameable cost: conditionals scattered through unrelated paths, a bespoke helper duplicating a canonical one, feature logic leaking into a shared module, a large file growing instead of being split | Each adds cognitive load and risk; the reviewer must track and understand all of them |
 | Personal preference, "I would have done X", formatting with no lint rule or team convention behind it, requirements absent from the spec and code, performance concerns with no plausible workload, or problems that exist only in untouched code | These are not defects; they are style or opinion. Reporting them wastes the reviewer's time and teaches authors to ignore valid findings |
+| "The PR template is boilerplate; my summary is better" | The template is how maintainers find what they need; skipping it says you did not read the repo's rules |
+| "I'll tick the boxes that probably apply" | A ticked box is a claim; one caught false claim costs more trust than ten honest "not run" |
+| "AI disclosure is awkward, so I'll leave it out" | Repos with an AI policy check for it; omitting it can get the PR closed |
+| "The tests probably pass" | "Probably" is not proof; paste the command and its output, or say it was not run |
 
 ## Red Flags
 
@@ -105,6 +109,11 @@ Any one means Request changes:
 - Schema or API change that breaks the previous version still running during rollout
 - Hand-edited lockfile, unvetted new dependency, or bulk version bump with no changelog review
 - Complexity with a nameable cost: conditionals scattered through unrelated paths, a bespoke helper duplicating a canonical one, feature logic leaking into a shared module, a large file growing instead of being split
+- PR template skipped, reordered, or checkboxes ticked for work not done
+- No AI-use disclosure where the repo's policy requires one
+- PR body claims tests or checks that were never run
+- Bot boilerplate or a generated-sounding description with no specifics about the diff
+- No proof (test output, before/after, transcript, screenshot) when the repo asks for it
 
 ## Verification
 
@@ -115,6 +124,11 @@ Any one means Request changes:
 - [ ] AI-authored changes were checked: every dependency, every function call resolves to a real signature, tests cover new behavior, no unrelated edits bundled, no duplicated helpers, error handling present, rollback feasible
 - [ ] Deep-risk paths were treated as open risk where verification was not possible, and a qualified human reviewer was recommended where the area exceeds what can be verified
 - [ ] No finding was presented as fact without root-cause fix or concrete trigger
+- [ ] Target repo's CONTRIBUTING, PR template, and AI policy were read before submitting
+- [ ] Every ticked checkbox is true and every unticked one is explained
+- [ ] AI-use disclosure included where the policy requires it (description top or CONTRIBUTING, per repo)
+- [ ] Proof attached for what was actually run (terminal output, before/after, or screenshot)
+- [ ] Description is lean, human, and specific to this diff; no bot boilerplate or checkbox spam
 
 ## Your own and AI-written changes
 
@@ -130,5 +144,17 @@ Authors are blind to their own assumptions, and AI-written code is confident but
 - [ ] Rollback plan is feasible (flag, migration, or revert)
 
 **Deep-risk paths** (auth, payments, personal data, crypto, migrations, concurrency, public APIs, config/infra): treat anything you cannot verify as an open risk, recommend a qualified human reviewer where the area exceeds what you can verify, and do not Approve while a Deep-risk check is BLOCKED or NOT RUN.
+
+## Submitting the PR (repo requirements)
+
+Passing your own review is half the job; the PR also has to satisfy the repo you send it to. Read its rules before you write the description.
+
+1. **Read what the repo asks for.** `CONTRIBUTING.md`, `.github/PULL_REQUEST_TEMPLATE.md`, and any AI or agent policy. Many repos have a template and mean it (QMK, Superset, Pipenv, Harper). A description that ignores them gets bounced before anyone reads the diff.
+2. **Follow the template, honestly.** Fill every section it asks for, in its order, keeping its headings and checkboxes; tick a box only when the thing was really done. If you did not run a check, leave it unticked and say why ("not run: no Rust toolchain here"). Drop only what truly does not apply. With no template, mirror the shape of recently merged PRs.
+3. **Disclose AI use exactly as the policy asks.** It may live in CONTRIBUTING (nmrs requires disclosure there) or at the top of the description (Harper requires it there and discourages agent-written prose); some repos ban AI entirely. Say what was generated, with what tool, and what you verified yourself. Check first, then comply exactly; never hide it.
+4. **Show proof, not claims.** Whatever the template asks for, or whatever helps: terminal output, a before/after comparison, or a screenshot. A terminal-style PNG hosted on a branch of your fork embeds cleanly in the body; Harper's maintainer asked for a screenshot of CLI output. Include only what you actually ran.
+5. **Write lean, human prose.** What changed, why, the issue link, and the proof. No bot boilerplate ("This PR was generated by...", "As an AI language model...", emoji section headers, a summary that restates the diff), and no checkbox spam beyond the template. Maintainers read dozens of these and discount text that looks generated.
+
+Before submitting: the diff is minimal and scoped, the branch is rebased, CI is green, and the description matches the final diff.
 
 When you edit this skill, re-run its test cases (the repo's `tests/` folder, if present) and record precision, recall, severity accuracy, and noise.
