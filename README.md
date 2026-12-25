@@ -106,6 +106,16 @@ All skills live under `skills/<name>/SKILL.md`.
 | `debug` | Disciplined debug loop (feedback → hypothesise → fix) |
 | `grill` | Relentless interview to stress-test a plan or idea |
 | `retro` | Post-session improvements to the agent's environment |
+| `product-strategist` | Deciding what to build next, who it is for, or what to cut |
+| `founder` | Choosing between bets, setting price, or protecting runway |
+| `growth-marketer` | Positioning, launch plans, or acquisition experiments |
+| `ux-researcher` | Planning interviews or usability tests, or synthesising findings |
+| `ux-designer` | Shaping an interaction, screen, or user flow into a buildable spec |
+| `engineer` | Implementing a scoped feature or fix and proving it works |
+| `qa-engineer` | Attacking a change adversarially before calling it done |
+| `security-reviewer` | Reviewing auth, secrets, injection, or data exposure |
+| `data-analyst` | Defining metrics, writing SQL, or judging an experiment result |
+| `critic` | Red-teaming a settled plan or argument before committing |
 
 ## Using these in your own repo
 

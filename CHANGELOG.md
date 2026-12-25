@@ -8,23 +8,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- Ten product role skills, each following the six-section rule: `product-strategist`,
-  `ux-researcher`, `ux-designer`, `founder`, `data-analyst`, `critic`,
-  `security-reviewer`, `growth-marketer`, `qa-engineer`, `engineer`
+- Ten product role skills, all at 1.1.0, each following the six-section rule:
+  `product-strategist`, `ux-researcher`, `ux-designer`, `founder`, `data-analyst`,
+  `critic`, `security-reviewer`, `growth-marketer`, `qa-engineer`, `engineer`
 - `AGENTS.md` "Role skills" router section, so an agent can pick a role instead of
   improvising one
+- README skill table rows for the ten role skills
 - New skills listed in `.claude-plugin/plugin.json` and its keywords
 
 ### Fixed
 - `.claude-plugin/plugin.json` version had drifted from `VERSION` (1.0.0 vs 1.0.1);
   both are now 1.1.0
-
-## [1.1.0] - 2026-12-25
-
-### Changed
-- VERSION bumped to 1.1.0 for the role-skills release
-
-## [1.0.1] - 2026-11-25
 
 ### Removed
 - `.agents/plugins/marketplace.json` (duplicate of `.claude-plugin/marketplace.json`)
@@ -53,6 +47,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Notes
 - The six pr-review calibration cases were executed against a reviewer with the skill loaded and all six passed; `TEST_RESULTS.md` records the results.
+
+## [1.1.0] - 2026-12-25
+
+### Changed
+- VERSION bumped to 1.1.0 for the role-skills release
 
 ## [1.0.1] - 2026-11-25
 

@@ -36,7 +36,6 @@ Delivery and scrutiny:
 Prefer a role skill over improvising when the task is clearly in its lane: it carries
 the method, the rationalisations to reject, and the verification checklist.
 
-
 ## Rules
 
 - Every skill must be concise. If a SKILL.md exceeds ~200 lines, split it.
