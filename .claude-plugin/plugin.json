@@ -1,7 +1,7 @@
 {
   "name": "pragmaplaybook-skills",
-  "version": "1.0.0",
-  "description": "Succinct, powerful agent skills for PR reviews, interviews, debugging, TDD, incident response, and more. Drop-in discipline for any AI agent.",
+  "version": "1.1.0",
+  "description": "Succinct, powerful agent skills for PR reviews, interviews, debugging, TDD, incident response, and product roles: strategy, research, design, growth, data analysis, and critique. Drop-in discipline for any AI agent.",
   "author": {
     "name": "Hasit Bhatt",
     "url": "https://github.com/hasitpbhatt"
@@ -19,7 +19,17 @@
     "wayfinder",
     "grill",
     "retro",
-    "skills"
+    "skills",
+    "product-strategist",
+    "ux-researcher",
+    "ux-designer",
+    "founder",
+    "data-analyst",
+    "critic",
+    "security-reviewer",
+    "growth-marketer",
+    "qa-engineer",
+    "engineer"
   ],
   "skills": [
     "./skills/pr-review",
@@ -31,6 +41,16 @@
     "./skills/tdd",
     "./skills/debug",
     "./skills/grill",
-    "./skills/retro"
+    "./skills/retro",
+    "./skills/product-strategist",
+    "./skills/ux-researcher",
+    "./skills/ux-designer",
+    "./skills/founder",
+    "./skills/data-analyst",
+    "./skills/critic",
+    "./skills/security-reviewer",
+    "./skills/growth-marketer",
+    "./skills/qa-engineer",
+    "./skills/engineer"
   ]
 }

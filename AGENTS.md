@@ -12,6 +12,31 @@ When debugging a hard bug, load `skills/debug/SKILL.md`.
 When stress-testing a plan or design, load `skills/grill/SKILL.md`.
 After a coding session, run a retro with `skills/retro/SKILL.md`.
 
+## Role skills
+
+Product roles, for deciding what to build and who for:
+
+- Deciding what to build next, or what to cut: `skills/product-strategist/SKILL.md`.
+- Choosing between bets, pricing, or protecting runway: `skills/founder/SKILL.md`.
+- Going to market, positioning, or picking a channel: `skills/growth-marketer/SKILL.md`.
+
+Research and design:
+
+- What users actually do, or synthesising findings: `skills/ux-researcher/SKILL.md`.
+- Flows, screens, and interface specs: `skills/ux-designer/SKILL.md`.
+
+Delivery and scrutiny:
+
+- Implementing a scoped change: `skills/engineer/SKILL.md`.
+- Attacking a change before calling it done: `skills/qa-engineer/SKILL.md`.
+- Auth, secrets, injection, or data exposure: `skills/security-reviewer/SKILL.md`.
+- Metric definitions, SQL, or judging an experiment: `skills/data-analyst/SKILL.md`.
+- Red-teaming a plan or argument for its weakest link: `skills/critic/SKILL.md`.
+
+Prefer a role skill over improvising when the task is clearly in its lane: it carries
+the method, the rationalisations to reject, and the verification checklist.
+
+
 ## Rules
 
 - Every skill must be concise. If a SKILL.md exceeds ~200 lines, split it.
