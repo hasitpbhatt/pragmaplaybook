@@ -14,6 +14,12 @@ VERSION         → Current released version
 
 Most skills are a single `SKILL.md` with YAML frontmatter (`name`, `description`). `skills/system-design/canvas.md` is a fillable companion template loaded alongside the system-design skill, and `tests/pr-review.md` holds its calibration cases.
 
+Twenty skills ship in two groups. **Workflow skills** cover doing: PR reviews,
+system design and coding interviews, learning, incident response, wayfinding, TDD,
+debugging, grilling a plan, and retros. **Role skills** cover deciding and judging:
+`product-strategist`, `founder`, `growth-marketer`, `ux-researcher`, `ux-designer`,
+`engineer`, `qa-engineer`, `security-reviewer`, `data-analyst`, `critic`.
+
 ## Quick start
 
 ### Option A: Manual (works everywhere, no installer)
