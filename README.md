@@ -14,6 +14,12 @@ VERSION         → Current released version
 
 Most skills are a single `SKILL.md` with YAML frontmatter (`name`, `description`). `skills/system-design/canvas.md` is a fillable companion template loaded alongside the system-design skill, and `tests/pr-review.md` holds its calibration cases.
 
+Twenty skills ship in two groups. **Workflow skills** cover doing: PR reviews,
+system design and coding interviews, learning, incident response, wayfinding, TDD,
+debugging, grilling a plan, and retros. **Role skills** cover deciding and judging:
+`product-strategist`, `founder`, `growth-marketer`, `ux-researcher`, `ux-designer`,
+`engineer`, `qa-engineer`, `security-reviewer`, `data-analyst`, `critic`.
+
 ## Quick start
 
 ### Option A: Manual (works everywhere, no installer)
@@ -100,6 +106,16 @@ All skills live under `skills/<name>/SKILL.md`.
 | `debug` | Disciplined debug loop (feedback → hypothesise → fix) |
 | `grill` | Relentless interview to stress-test a plan or idea |
 | `retro` | Post-session improvements to the agent's environment |
+| `product-strategist` | Deciding what to build next, who it is for, or what to cut |
+| `founder` | Choosing between bets, setting price, or protecting runway |
+| `growth-marketer` | Positioning, launch plans, or acquisition experiments |
+| `ux-researcher` | Planning interviews or usability tests, or synthesising findings |
+| `ux-designer` | Shaping an interaction, screen, or user flow into a buildable spec |
+| `engineer` | Implementing a scoped feature or fix and proving it works |
+| `qa-engineer` | Attacking a change adversarially before calling it done |
+| `security-reviewer` | Reviewing auth, secrets, injection, or data exposure |
+| `data-analyst` | Defining metrics, writing SQL, or judging an experiment result |
+| `critic` | Red-teaming a settled plan or argument before committing |
 
 ## Using these in your own repo
 
