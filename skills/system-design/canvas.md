@@ -1,15 +1,15 @@
 # System Design Canvas (fill during interview)
 
 ## 1. Requirements
-- Functional: 
+- Functional:
 - Non-functional (scale/latency/availability):
 - Out of scope:
 
 ## 2. Scale estimates
-- DAU/MAU: 
-- QPS (read/write): 
-- Storage: 
-- Bandwidth: 
+- DAU/MAU:
+- QPS (read/write):
+- Storage:
+- Bandwidth:
 
 ## 3. Data model
 - Entities:
@@ -24,8 +24,8 @@
 - Async:
 
 ## 5. Bottlenecks + mitigations
-- 
-- 
+-
+-
 
 ## 6. Trade-offs
 - I chose ___ because ___, at the cost of ___.

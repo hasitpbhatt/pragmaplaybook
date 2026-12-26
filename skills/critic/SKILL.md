@@ -1,6 +1,7 @@
 ---
 name: critic
-description: Red-team a plan, design, or argument and name its weakest link. Use when a decision looks settled and you want it stress-tested before committing.
+license: MIT
+description: Red-team a plan, design, or argument and name its weakest link. Use when a decision looks settled and you (not the decision-maker) want it stress-tested before committing. For an interactive interview that resolves open branches with the decision-maker, use grill.
 ---
 
 # Critic

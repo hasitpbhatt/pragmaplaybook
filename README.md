@@ -1,18 +1,22 @@
 # pragmaplaybook
 
-**Succinct, powerful, drop-in.** A collection of agent skills and playbooks for interviews, PR reviews, learning, incident response, debugging, TDD, planning, and retrospectives — load any skill into your AI agent and it enforces the same discipline a senior engineer would.
+[![CI](https://github.com/hasitpbhatt/pragmaplaybook/actions/workflows/ci.yml/badge.svg)](https://github.com/hasitpbhatt/pragmaplaybook/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+**Succinct, powerful, drop-in.** A collection of agent skills and playbooks for interviews, PR reviews, learning, incident response, debugging, TDD, planning, retrospectives, and product/UX/data/security roles — load any skill into your AI agent and it enforces the same discipline a senior engineer would.
 
 ## What's inside
 
 ```
 skills/         → Agent-loadable SKILL.md files (drop this repo into your agent)
 AGENTS.md       → Router that tells an agent which skill to load, and when
-tests/          → Calibration test cases (currently pr-review)
+scripts/        → validate.py (structure + registry sync) and install.sh (global symlinks)
+tests/          → Calibration test cases (currently pr-review; see tests/README.md)
 CHANGELOG.md    → Release history (Keep a Changelog)
 VERSION         → Current released version
 ```
 
-Most skills are a single `SKILL.md` with YAML frontmatter (`name`, `description`). `skills/system-design/canvas.md` is a fillable companion template loaded alongside the system-design skill, and `tests/pr-review.md` holds its calibration cases.
+Most skills are a single `SKILL.md` with YAML frontmatter (`name`, `description`, `license`). `skills/system-design/canvas.md` is a fillable companion template loaded alongside the system-design skill, and `tests/pr-review.md` holds its calibration cases.
 
 Twenty skills ship in two groups. **Workflow skills** cover doing: PR reviews,
 system design and coding interviews, learning, incident response, wayfinding, TDD,
@@ -40,55 +44,29 @@ npx skills add hasitpbhatt/pragmaplaybook
 
 The `skills` CLI is a third-party open-source tool not maintained by this repo. Review what it writes to your machine and pin the CLI version before running in shared/CI environments. Skills are read-only Markdown; the installer should only add files under your skill directory.
 
-Or load one skill on demand — this fallback works in any agent, including ones with no install command:
+To pin a version, check out a git tag (releases are tagged `vX.Y.Z`, e.g. `git checkout v1.2.0`) or copy the files you want into your own repo.
 
-```
-Load skills/pr-review/SKILL.md before reviewing this PR.
-```
+### Claude Code plugin (optional)
 
-Or let the agent self-select: drop `AGENTS.md` in your repo root and it routes each situation to the right skill.
+This repo is also a Claude Code plugin marketplace (`hasitpbhatt/pragmaplaybook`, see `.claude-plugin/`). Add the marketplace from inside Claude Code and install `pragmaplaybook-skills`; the twenty skills then load by name. Vendor commands change between versions — prefer your version's plugin docs if they differ.
 
-To pin a version, check out a git tag (e.g., `git checkout v1.0.0`) or copy the files you want into your own repo.
+### Global install script (optional)
 
-### Creating .github/github-app.yml (optional, Copilot-specific)
-
-Create `.github/github-app.yml` in the root of your repo if you use GitHub Copilot's app-level skill loader:
-
-```yaml
-instructions: |
-  This repo contains agent skills under skills/.
-  When reviewing a PR, read skills/pr-review/SKILL.md first.
-  When debugging, read skills/debug/SKILL.md first.
-  When preparing for a system design interview, read skills/system-design/SKILL.md first.
+```bash
+bash scripts/install.sh --dry-run   # preview, changes nothing
+bash scripts/install.sh             # symlink skills/ into each tool's global skill dir
+bash scripts/install.sh --uninstall # remove only the symlinks it created
 ```
 
-The Copilot app may load the skills automatically on every new session; verify behavior in your version and treat this as optional. All other routes (drop-in `AGENTS.md`, one-line prompt) work without it.
+The installer backs up anything it would replace and never overwrites an existing `~/.claude/CLAUDE.md`.
 
-### Existing .github/github-app.yml
+### Optional: .github/github-app.yml (Copilot)
 
-If the file already exists, simply update the `instructions:` block (it is cumulative with global instructions).
+Some Copilot setups read a repo-level instructions file. If yours does, copy `.github/github-app.yml` from this repo into yours (or merge its `instructions:` into your existing file) so Copilot sessions route to the right skill. Treat this as optional and unverified across Copilot versions: the drop-in `AGENTS.md` and the one-line prompt above work without it.
 
-```yaml
-instructions: |
-  This repo contains agent skills under skills/.
-  When reviewing a PR, read skills/pr-review/SKILL.md first.
-  When debugging, read skills/debug/SKILL.md first.
-  When preparing for a system design interview, read skills/system-design/SKILL.md first.
-```
+### How routing works
 
-### How it actually works
-
-When you run `npx skills add .` or ask an agent to load a skill, the CLI / agent reads the `instructions` block and routes to the correct file. This is how GitHub Copilot, Cursor, Claude Code, and every other agent that respects the Agent Skills standard discovers skills.
-
-### Hardcoded fallback (no config file needed)
-
-Even without the file, the agent can still use any skill with a one-line prompt:
-
-```
-Read skills/pr-review/SKILL.md, then review the current diff with it.
-```
-
-This works today in Copilot, Cursor, Claude Code, Continue.dev, and any agent that can read local Markdown files.
+Loaders differ per tool, so there is no single mechanism: the skills CLI copies skill directories where the tool discovers them; `AGENTS.md` (and the Copilot instructions file) are plain instruction files the agent reads at session start and follows to open the right `SKILL.md`; a one-line prompt just tells the agent which file to read. All three end at the same `skills/<name>/SKILL.md` files — pick whichever your tool supports, and pin tool versions you have tested.
 
 ## Skills
 
@@ -103,13 +81,13 @@ All skills live under `skills/<name>/SKILL.md`.
 | `incident-response` | Production incidents, on-call, postmortem |
 | `wayfinder` | Plan huge, multi-session work as a map of decision tickets |
 | `tdd` | Red-green-refactor TDD with vertical slices |
-| `debug` | Disciplined debug loop (feedback → hypothesise → fix) |
+| `debug` | Disciplined debug loop (feedback → hypothesize → fix) |
 | `grill` | Relentless interview to stress-test a plan or idea |
 | `retro` | Post-session improvements to the agent's environment |
 | `product-strategist` | Deciding what to build next, who it is for, or what to cut |
 | `founder` | Choosing between bets, setting price, or protecting runway |
 | `growth-marketer` | Positioning, launch plans, or acquisition experiments |
-| `ux-researcher` | Planning interviews or usability tests, or synthesising findings |
+| `ux-researcher` | Planning interviews or usability tests, or synthesizing findings |
 | `ux-designer` | Shaping an interaction, screen, or user flow into a buildable spec |
 | `engineer` | Implementing a scoped feature or fix and proving it works |
 | `qa-engineer` | Attacking a change adversarially before calling it done |
@@ -117,11 +95,29 @@ All skills live under `skills/<name>/SKILL.md`.
 | `data-analyst` | Defining metrics, writing SQL, or judging an experiment result |
 | `critic` | Red-teaming a settled plan or argument before committing |
 
+## Example output
+
+Illustrative output, condensed from calibration case 1 in `tests/pr-review.md` and its recorded result in `TEST_RESULTS.md` (an invoice endpoint with a missing per-object authorization check, bundled with a rename):
+
+```
+Verdict: Request changes
+Checks: tests NOT RUN · backend checks N/A
+Findings:
+  Blocker: any logged-in user can read any invoice · api/invoices.py:get_invoice ·
+    trigger: user A requests user B's invoice id · expected 403, actual returns B's row ·
+    fix: check invoice.owner_id == current_user.id before returning
+  Required: no test for the new endpoint
+  Request: move the rename into its own PR (mixed change)
+Not reviewed or could not verify: login/session handling (outside the diff)
+```
+
+Note what is absent: no SQL-injection alarm (the query is parameterized) and no style nits. That restraint is the skill working as intended; see `TEST_RESULTS.md`.
+
 ## Using these in your own repo
 
 1. Install, or copy `skills/` and `AGENTS.md` in.
 2. Keep `AGENTS.md` — it's the routing table. Without it the agent won't know the skills exist.
-3. Skills are read-only guidance: nothing here executes code, and no skill requires network access.
+3. Skills are read-only guidance: no skill executes code or requires network access. (The repo's own `scripts/` are separate reviewable tooling; see Option B's installer warning and `scripts/install.sh --dry-run`.)
 
 ## Philosophy
 
@@ -132,11 +128,11 @@ All skills live under `skills/<name>/SKILL.md`.
 
 ## Contributing
 
-Every skill must include Overview, When to Use, Process, Rationalizations, Red Flags, and Verification, in that order. If a `SKILL.md` exceeds ~200 lines, split it. Prefer deletion over addition: a skill that removes complexity beats one that adds it. No skill merges without a Verification section.
+Every skill must include Overview, When to Use, Process, Rationalizations, Red Flags, and Verification, in that order, and no other `##` headings (subsections go under Process as `###`). If a `SKILL.md` exceeds ~200 lines, split it. Prefer deletion over addition: a skill that removes complexity beats one that adds it. No skill merges without a Verification section.
 
 ### Adding a new skill
 
-1. Create `skills/<name>/SKILL.md` with YAML frontmatter `name` and `description`.
+1. Create `skills/<name>/SKILL.md` with YAML frontmatter `name`, `description`, and `license: MIT`.
 2. Include the six required sections in order. Keep descriptions actionable (trigger phrases).
 3. Add a routing line to `AGENTS.md` and a row to the README skill table.
 4. If you ship a companion file (like `skills/system-design/canvas.md`), mention it in README and AGENTS.
@@ -144,13 +140,12 @@ Every skill must include Overview, When to Use, Process, Rationalizations, Red F
 
 ### Validating changes
 
-There is no automated CI yet. Check by hand: frontmatter present, all six headings present in order, line count under ~200, no secrets (scan tracked files). Tighten YAML with `python -c` or a YAML linter if you edit frontmatter.
-
-Calibration cases live in `tests/pr-review.md`. Run them manually:
 ```bash
-python run_tests.py
+python3 scripts/validate.py   # frontmatter, six sections, line limit, registry sync, version agreement
+python3 run_tests.py          # calibration cases parse and state Must/Must-not criteria
 ```
-Then load `skills/pr-review/SKILL.md` in your AI agent and present each test case diff. Record results in `TEST_RESULTS.md`.
+
+Both are stdlib-only (Python 3.10+) and run in CI (`.github/workflows/ci.yml`) on every push and PR. To execute the calibration cases for real, load `skills/pr-review/SKILL.md` in your AI agent, present each case diff from `tests/pr-review.md`, and record the outcome in `TEST_RESULTS.md` (see `tests/README.md`).
 
 ## Third-party skills
 

@@ -1,6 +1,7 @@
 # GitHub Copilot app-level skill loader configuration
 # Place this file at .github/github-app.yml in your repository
 # to enable automatic skill loading for Copilot sessions.
+# Keep this list in sync with skills/ -- scripts/validate.py enforces it.
 
 instructions: |
   This repo contains agent skills under skills/.
@@ -14,3 +15,13 @@ instructions: |
   When stress-testing a plan or design, read skills/grill/SKILL.md first.
   After a coding session, run a retro with skills/retro/SKILL.md first.
   When preparing for a coding/behavioral interview, read skills/coding-interview/SKILL.md first.
+  When deciding what to build next, who it is for, or what to cut, read skills/product-strategist/SKILL.md first.
+  When choosing between bets, setting price, or protecting runway, read skills/founder/SKILL.md first.
+  When positioning, launching, or picking an acquisition channel, read skills/growth-marketer/SKILL.md first.
+  When planning user research or synthesizing findings, read skills/ux-researcher/SKILL.md first.
+  When shaping a flow, screen, or interface spec, read skills/ux-designer/SKILL.md first.
+  When implementing a scoped feature or fix, read skills/engineer/SKILL.md first.
+  When attacking a change adversarially before calling it done, read skills/qa-engineer/SKILL.md first.
+  When reviewing auth, secrets, injection, or data exposure, read skills/security-reviewer/SKILL.md first.
+  When defining metrics, writing SQL, or judging an experiment, read skills/data-analyst/SKILL.md first.
+  When red-teaming a settled plan or argument, read skills/critic/SKILL.md first.

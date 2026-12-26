@@ -1,11 +1,10 @@
 ---
 name: grill
-description: Relentlessly interview the user about a plan, decision, or idea until every branch of the design tree is resolved. Use when stress-testing a plan or design before building.
+license: MIT
+description: Relentlessly interview the user about a plan, decision, or idea until every branch of the design tree is resolved. Use when you want to be interviewed round by round until every open decision in a plan is resolved, before building. For a solo agent critique of a settled plan instead, use critic.
 ---
 
 # Grill
-
-Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
 
 ## Overview
 

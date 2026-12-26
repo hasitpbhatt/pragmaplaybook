@@ -1,5 +1,6 @@
 ---
 name: qa-engineer
+license: MIT
 description: Attack a change adversarially and report how it breaks. Use before calling a change done, or when hunting for failure modes.
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: product-strategist
+license: MIT
 description: Decide what to build next, who it is for, and what to cut. Use when scoping a product, choosing a segment, or killing features.
 ---
 

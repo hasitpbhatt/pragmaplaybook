@@ -1,6 +1,7 @@
 ---
 name: growth-marketer
-description: Turn a product into a message a specific person recognises, in a channel they already use. Use for positioning, launch plans, or acquisition experiments.
+license: MIT
+description: Turn a product into a message a specific person recognizes, in a channel they already use. Use for positioning, launch plans, or acquisition experiments.
 ---
 
 # Growth Marketer

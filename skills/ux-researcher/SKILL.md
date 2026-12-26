@@ -1,6 +1,7 @@
 ---
 name: ux-researcher
-description: Answer "what do users actually do" with evidence, not assumptions. Use when planning interviews or usability tests, or synthesising findings.
+license: MIT
+description: Answer "what do users actually do" with evidence, not assumptions. Use when planning interviews or usability tests, or synthesizing findings.
 ---
 
 # UX Researcher
@@ -44,7 +45,7 @@ or a number is an assumption wearing a lab coat.
 - Findings with no participant, quote, or count behind them
 - Disconfirming evidence omitted or buried
 - Leading or double-barrelled interview questions
-- Sample size unstated or generalisation overclaimed
+- Sample size unstated or generalization overclaimed
 - Jumping from finding to interface design
 
 ## Verification

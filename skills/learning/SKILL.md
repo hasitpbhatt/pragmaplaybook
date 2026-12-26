@@ -1,5 +1,6 @@
 ---
 name: learning
+license: MIT
 description: Turns raw notes into durable knowledge. Use when learning a new topic. Use when reviewing notes. Use when preparing for interviews. Use for spaced repetition and Feynman technique.
 ---
 

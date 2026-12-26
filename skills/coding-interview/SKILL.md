@@ -1,5 +1,6 @@
 ---
 name: coding-interview
+license: MIT
 description: DSA + behavioral interview coach. Use when preparing for coding/behavioral interview rounds. Covers 6-step DSA process (clarify → brute force → optimize → code → test → discuss), complexity cheat sheet, and STAR method with honesty gates.
 ---
 

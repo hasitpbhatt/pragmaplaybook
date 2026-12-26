@@ -1,5 +1,6 @@
 ---
 name: ux-designer
+license: MIT
 description: Turn a problem into a flow, a screen, and a spec a developer can build. Use when shaping an interaction, a screen, or a user flow.
 ---
 

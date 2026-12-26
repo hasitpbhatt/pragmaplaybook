@@ -22,7 +22,7 @@ Product roles, for deciding what to build and who for:
 
 Research and design:
 
-- What users actually do, or synthesising findings: `skills/ux-researcher/SKILL.md`.
+- What users actually do, or synthesizing findings: `skills/ux-researcher/SKILL.md`.
 - Flows, screens, and interface specs: `skills/ux-designer/SKILL.md`.
 
 Delivery and scrutiny:
@@ -34,11 +34,29 @@ Delivery and scrutiny:
 - Red-teaming a plan or argument for its weakest link: `skills/critic/SKILL.md`.
 
 Prefer a role skill over improvising when the task is clearly in its lane: it carries
-the method, the rationalisations to reject, and the verification checklist.
+the method, the rationalizations to reject, and the verification checklist.
+
+## When skills overlap
+
+Load the skill whose trigger matches the *activity*, not the topic, and compose in
+this order when several apply:
+
+- **grill vs critic**: grill interviews the decision-maker until every branch is
+  resolved; critic (solo, agent-run) red-teams a settled plan for its weakest link.
+- **engineer + tdd**: engineer is the default for a scoped change; add tdd when the
+  work is test-first at agreed seams (tdd governs the loop, engineer the change).
+- **engineer then pr-review / qa-engineer**: after implementing, run pr-review to
+  gate the merge; use qa-engineer instead when the job is to attack a running
+  change for failure modes before calling it done.
+- **debug vs incident-response**: incident-response for a live production incident
+  (mitigate first); debug for a hard bug or regression once service is stable.
+- **product-strategist, founder, growth-marketer, ux-researcher, ux-designer,
+  data-analyst**: deciding skills; hand their output to engineer to build.
 
 ## Rules
 
 - Every skill must be concise. If a SKILL.md exceeds ~200 lines, split it.
 - Every skill must include these six sections in this order: Overview, When to Use, Process, Rationalizations, Red Flags, Verification.
+- Those six must be the only `##` headings, in that order; put subsections under Process as `###`. `scripts/validate.py` enforces all of the above.
 - No skill may be merged without a verification section.
 - Prefer deletion over addition. A skill that removes complexity beats one that adds it.

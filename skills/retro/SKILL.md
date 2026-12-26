@@ -1,5 +1,6 @@
 ---
 name: retro
+license: MIT
 description: "Retrospective on a coding session: suggest improvements to the agent's environment (navigation, checks, standards, tooling), most severe first."
 ---
 

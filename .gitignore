@@ -11,3 +11,12 @@ skills/browseros-neo/
 skills-lock.json
 
 
+
+# Python (run_tests.py, scripts/validate.py)
+__pycache__/
+*.py[cod]
+.venv/
+
+# Editors
+.idea/
+.vscode/
