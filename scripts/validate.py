@@ -59,8 +59,9 @@ def parse_frontmatter(text, where):
             continue
         key, _, value = line.partition(":")
         value = value.strip()
-        if len(value) >= 2 and value.startswith('"') and value.endswith('"'):
-            value = value[1:-1].replace('\\"', '"').replace("\\\\", "\\")
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+            quote = value[0]
+            value = value[1:-1].replace("\\" + quote, quote).replace("\\\\", "\\")
         elif ": " in value:
             error(where, f"unquoted frontmatter value for '{key.strip()}' contains ': '; quote it")
         fields[key.strip()] = value
@@ -139,6 +140,8 @@ def check_registries(names):
         error(".claude-plugin/marketplace.json", f"invalid JSON: {exc}")
         marketplace = {}
     plugins = marketplace.get("plugins", [])
+    if plugins and plugins[0].get("version") != version:
+        error(".claude-plugin/marketplace.json", f"plugin version {plugins[0].get('version')!r} != VERSION {version!r}")
     mk_keywords = set(plugins[0].get("keywords", [])) if plugins else set()
     if not names <= mk_keywords:
         error(".claude-plugin/marketplace.json", f"keywords missing skill names: {sorted(names - mk_keywords)}")
@@ -168,9 +171,16 @@ def check_registries(names):
 
 
 def main():
-    skill_paths = sorted((ROOT / "skills").glob("*/SKILL.md"))
+    skills_dir = ROOT / "skills"
+    skill_paths = sorted(skills_dir.glob("*/SKILL.md"))
     if not skill_paths:
         error("skills/", "no SKILL.md files found")
+    if skills_dir.is_dir():
+        for entry in sorted(skills_dir.iterdir()):
+            if entry.is_dir() and not (entry / "SKILL.md").is_file():
+                error(f"skills/{entry.name}/", "skill directory without SKILL.md")
+            elif not entry.is_dir():
+                error(f"skills/{entry.name}", "stray file under skills/; skills/<name>/SKILL.md only")
     names = set()
     for path in skill_paths:
         names.add(path.parent.name)

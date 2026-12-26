@@ -116,3 +116,29 @@ the repo's own rules, six hand-synced lists that had already drifted, an
 installer that could eat a user's `CLAUDE.md`, and release bookkeeping that
 didn't match the tags. That's why 1.2.0 is mostly tooling and hygiene: the
 discipline this repo sells is now enforced on the repo itself.
+
+## Round 2 — re-review of the 1.2.0 fixes themselves (PR #17)
+
+Same five lenses, second pass, aimed at the round-1 fixes rather than the
+original repo. The Kilo Code Review bot reviewed PR #17 and reported
+"No Issues Found"; the panel disagreed — with reproductions. Every fix below
+was demonstrated failing before and passing after.
+
+| ID | Sev | Lens | Finding | Status |
+|----|-----|------|---------|--------|
+| R2-1 | High | QA / Security | `install.sh --dry-run` still wrote to disk: a bare `mkdir -p ~/.config/opencode` sat outside the `run()` dry-run wrapper (verified: fresh HOME gained `.config/opencode` under `--dry-run`, contradicting "changes nothing") | **Fixed** — mkdir removed (`link()` already creates parents via `run()`); CI now asserts a dry run leaves HOME empty |
+| R2-2 | High | QA | Validator blind spots: a `skills/<dir>/` without `SKILL.md` (or a stray file under `skills/`) passed silently, and the marketplace `version` added in E-6 was never checked against VERSION — the validator reported PASS over both (verified on a mutated copy) | **Fixed** — enumeration of `skills/` entries + marketplace version sync enforced; mutation re-test names all three faults |
+| R2-3 | High | Docs / QA | Round-1 process failure: the edit script for CONTRIBUTING.md captured the original file text as a default argument, so only the last of four replacements survived. Three claimed fixes (Discussions→Issues, standards incl. `license`/no-other-`##`, no-code-in-skill clarification) were absent while round-1 reporting said they were done. Caught by diffing the file against the audit's own claims | **Fixed** — CONTRIBUTING.md properly rewritten and grep/diff-verified; process lesson: verify edits by reading the result, not the intention |
+| R2-4 | Medium | Security | CI pinned `actions/checkout@v4` / `setup-python@v5` by mutable major tag only | **Fixed** — pinned to full commit SHAs (`11d5960…`, `a26af69…`, resolved via the GitHub API); CI re-run proves them |
+| R2-5 | Low | Docs | README example: invented `Checks:`/`Not reviewed:` lines were presented as "from calibration case 1" rather than condensed from the case plus its recorded result | **Fixed** — relabeled illustrative/condensed |
+| R2-6 | Low | Ecosystem | Validator frontmatter parser only understood double-quoted values; a single-quoted value containing `: ` would false-error | **Fixed** — both quote styles parsed; CONTRIBUTING documents the simple-lines format |
+
+Verified clean in round 2: the `pr-review` heading restructure reads
+coherently end-to-end (Scale → steps 1–6 → Report → Your own → Submitting →
+Rationalizations; no logic break, content intact); frontmatter `license`
+fields still parse under PyYAML for all 20 skills; installer suite and
+validator/calibration checks re-run green; `git diff --check` clean.
+
+Bottom line after round 2: the fixes now survive the scrutiny they were
+built to apply — including the discovery (R2-3) that round 1's own editing
+process needed the verification step it preaches.

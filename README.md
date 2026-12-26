@@ -97,7 +97,7 @@ All skills live under `skills/<name>/SKILL.md`.
 
 ## Example output
 
-From calibration case 1 in `tests/pr-review.md` (an invoice endpoint with a missing per-object authorization check, bundled with a rename):
+Illustrative output, condensed from calibration case 1 in `tests/pr-review.md` and its recorded result in `TEST_RESULTS.md` (an invoice endpoint with a missing per-object authorization check, bundled with a rename):
 
 ```
 Verdict: Request changes

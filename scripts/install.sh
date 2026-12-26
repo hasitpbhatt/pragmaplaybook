@@ -107,7 +107,6 @@ link "$SKILLS" "$HOME/.claude/skills"
 link "$ROUTER" "$HOME/.claude/AGENTS.md"
 claude_import
 link "$SKILLS" "$HOME/.copilot/skills"
-mkdir -p "$HOME/.config/opencode"
 link "$SKILLS" "$HOME/.config/opencode/skills"
 link "$ROUTER" "$HOME/.config/opencode/AGENTS.md"
 
