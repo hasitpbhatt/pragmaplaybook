@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate pragmaplaybook structure and registry sync. Stdlib only (Python 3.9+).
+"""Validate pragmaplaybook structure and registry sync. Stdlib only (Python 3.10+).
 
 Checks every skills/<name>/SKILL.md (frontmatter, six required sections in
 order, line limit, no trailing whitespace, no obvious secrets) and that every

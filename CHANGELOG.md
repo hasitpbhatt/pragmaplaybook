@@ -20,7 +20,7 @@ registry-sync fixes. No skill's six-section interface changed.
   that lists skills (AGENTS.md, README, plugin/marketplace manifests,
   `.github/github-app.yml`, bug-report template) and VERSION/CHANGELOG agreement
 - GitHub Actions CI (`.github/workflows/ci.yml`): validator + calibration
-  check + installer smoke test on Python 3.9 and 3.12, read-only permissions
+  check + installer smoke test on Python 3.10 and 3.12, read-only permissions
 - `AUDIT.md`: five-lens deep audit (release/community, security, agent
   ecosystem, documentation, QA) with findings and fix status
 - `tests/README.md`: how calibration cases work and how to add cases for a new skill

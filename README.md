@@ -145,7 +145,7 @@ python3 scripts/validate.py   # frontmatter, six sections, line limit, registry 
 python3 run_tests.py          # calibration cases parse and state Must/Must-not criteria
 ```
 
-Both are stdlib-only (Python 3.9+) and run in CI (`.github/workflows/ci.yml`) on every push and PR. To execute the calibration cases for real, load `skills/pr-review/SKILL.md` in your AI agent, present each case diff from `tests/pr-review.md`, and record the outcome in `TEST_RESULTS.md` (see `tests/README.md`).
+Both are stdlib-only (Python 3.10+) and run in CI (`.github/workflows/ci.yml`) on every push and PR. To execute the calibration cases for real, load `skills/pr-review/SKILL.md` in your AI agent, present each case diff from `tests/pr-review.md`, and record the outcome in `TEST_RESULTS.md` (see `tests/README.md`).
 
 ## Third-party skills
 
