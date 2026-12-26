@@ -1,5 +1,6 @@
 ---
 name: founder
+license: MIT
 description: Make zero-to-one decisions with finite time and money. Use when choosing between bets, setting price, or deciding what to stop doing.
 ---
 

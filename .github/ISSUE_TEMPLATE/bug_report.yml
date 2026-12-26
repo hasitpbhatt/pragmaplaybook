@@ -23,6 +23,16 @@ body:
         - debug
         - grill
         - retro
+        - product-strategist
+        - founder
+        - growth-marketer
+        - ux-researcher
+        - ux-designer
+        - engineer
+        - qa-engineer
+        - security-reviewer
+        - data-analyst
+        - critic
         - Framework (AGENTS.md, README, etc.)
         - Not sure / Multiple
     validations:

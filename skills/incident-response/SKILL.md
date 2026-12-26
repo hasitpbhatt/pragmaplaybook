@@ -1,5 +1,6 @@
 ---
 name: incident-response
+license: MIT
 description: Triage and resolve production incidents. Use during on-call, when an alert fires, when a service degrades, or when writing a postmortem. Use for debugging production issues and blameless root-cause analysis.
 ---
 
@@ -36,7 +37,7 @@ Incidents are won or lost in the first 10 minutes. **Mitigate first, investigate
 - Reproduce in staging if possible; never experiment on prod without a plan.
 - Narrow by: deploy diff, config change, dependency, traffic spike, data anomaly.
 - Check: logs, metrics, traces, recent changes, dashboards.
-- Diagnosis loop (when reproducible): signal that goes red on the bug → minimise the repro → hypothesise → instrument to confirm → fix. If you cannot reproduce, narrow by evidence instead: diff good vs. bad time windows, compare configs, review deploy history.
+- Diagnosis loop (when reproducible): signal that goes red on the bug → minimize the repro → hypothesize → instrument to confirm → fix. If you cannot reproduce, narrow by evidence instead: diff good vs. bad time windows, compare configs, review deploy history.
 - Never change prod to "see what happens."
 
 ### Step 5: Resolve & verify

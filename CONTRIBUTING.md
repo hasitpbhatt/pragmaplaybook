@@ -22,7 +22,7 @@ Every skill must include these six sections, in order: Overview, When to Use, Pr
 
 1. Fork and create a branch.
 2. Make changes.
-3. Run: python3 run_tests.py
+3. Run: python3 scripts/validate.py && python3 run_tests.py  (Python 3.9+, stdlib only -- no install step)
 4. Update CHANGELOG.md and README.md skill table if applicable.
 5. Open a pull request using the provided template.
 

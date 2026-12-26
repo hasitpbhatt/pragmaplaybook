@@ -1,5 +1,6 @@
 ---
 name: system-design
+license: MIT
 description: Guides technical system design interviews. Use when preparing for or conducting a system design interview. Use when asked to design a system at scale. Use when evaluating architecture trade-offs.
 ---
 
@@ -20,6 +21,7 @@ A 6-step framework for any system design interview. Each step has a time budget;
 - Non-functional: scale, latency, availability, consistency targets
 - Out of scope: explicitly state what you're NOT building
 - Ask: "Is there a specific part you'd like me to focus on?"
+- Fill in `skills/system-design/canvas.md` (the companion canvas shipped with this skill) as you go; it is the scratch copy of steps 1-6.
 
 ### Step 2: Estimate scale (3 min)
 - Users (DAU/MAU), QPS (read/write ratio)
@@ -54,7 +56,7 @@ A 6-step framework for any system design interview. Each step has a time budget;
 - Complexity vs maintainability
 - State explicitly: "I chose X because Y, at the cost of Z."
 
-## Trade-off Matrix (quick reference)
+### Trade-off Matrix (quick reference)
 
 | Decision | Option A | Option B | Pick when |
 |---|---|---|---|

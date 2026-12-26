@@ -1,11 +1,10 @@
 ---
 name: wayfinder
+license: MIT
 description: Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear. Use when a loose idea is too big for one session and wrapped in fog.
 ---
 
 # Wayfinder
-
-A loose idea has arrived, too big for one agent session, and wrapped in fog: the way from here to the **destination** isn't visible yet.
 
 ## Overview
 
@@ -27,23 +26,52 @@ Every map and ticket is an issue, so it has a **name**: its title. In everything
 
 ### The Map
 
-The map is a single issue on this repo's issue tracker, labelled `wayfinder:map`, the canonical artifact.
+The map is a single issue on this repo's issue tracker, labelled `wayfinder:map`, the canonical artifact. Its body is the whole route at a glance:
+
+```
+Destination: <one line: what "arrived" looks like>
+Decisions so far: <linked ticket names, newest last>
+Open tickets: <linked ticket names>
+Fog: <areas not yet charted, one line each>
+Out of scope: <linked names that will not be wayfound>
+```
+
+Update the map whenever a ticket resolves: link the decision, shrink the fog, never restate the ticket body.
 
 ### Tickets
 
-Each ticket is a **child issue** of the map; the tracker's issue id is its identity. Its body is the question.
+Each ticket is a **child issue** of the map, labelled `wayfinder:ticket`; the tracker's issue id is its identity. Its body is the question, in this shape:
+
+```
+Question: <the decision to make, as a question>
+Context: <why it blocks the route; links to evidence>
+Answer: <filled in only when resolved, with the decision taken>
+```
+
+A ticket is **blocked** while another open ticket must be answered first; blocked tickets are not in the frontier. The **frontier** is every unblocked, unclaimed ticket: the work you may pick up now. Claim a frontier ticket (assign yourself) before starting it, and resolve it by writing the Answer, closing it, and updating the map.
 
 ### Fog of war
 
-The map is _deliberately_ incomplete: don't chart what you can't yet see.
+The map is _deliberately_ incomplete: don't chart what you can't yet see. Fog is a question that is not yet well-formed enough to ticket. Leave it on the map as one fog line; convert it into a ticket only when you can state its Question and what Context it needs. Charting guesses as tickets creates work that looks decided and is not.
 
 ### Out of scope
 
-Fog only ever gathers _toward_ the destination.
+Fog only ever gathers _toward_ the destination: areas beyond it are out of scope by definition, not unresolved. Record explicitly rejected directions under Out of scope on the map (linked by name) so a later session does not re-wayfind them.
 
 ### Invocation
 
-Two modes. Either way, **never resolve more than one ticket per session**, with the exception of research tickets. Mode selection and exact commands depend on the issue tracker your repo uses; this skill assumes issue-based tracking (e.g., GitHub Issues) with labels.
+Two modes:
+
+- **Chart**: the user names a loose idea. Create the map, seed the first frontier tickets, leave the rest as fog, and stop.
+- **Resolve**: resume from the map. Pick one frontier ticket, claim it, resolve that one decision, update the map, and stop.
+
+Either way, **never resolve more than one (non-research) ticket per session**: a resolved decision changes the frontier, and batching decisions hides that. Exact commands depend on the issue tracker; this skill assumes issue-based tracking with labels (e.g., GitHub Issues). On GitHub, for example (adapt names, never bare numbers, in anything a human reads):
+
+```
+gh issue create --title "<destination>" --label wayfinder:map
+gh issue create --title "<ticket question>" --label wayfinder:ticket
+gh issue edit <ticket> --add-assignee @me   # claim a frontier ticket
+```
 
 ## Rationalizations
 

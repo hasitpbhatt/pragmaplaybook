@@ -1,5 +1,6 @@
 ---
 name: data-analyst
+license: MIT
 description: Answer questions with numbers and say how much they can bear. Use for metric definitions, SQL, funnel analysis, or judging an experiment result.
 ---
 

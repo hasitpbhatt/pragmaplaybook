@@ -1,5 +1,6 @@
 ---
 name: engineer
+license: MIT
 description: Make the smallest correct change and prove it works. Use when writing or modifying production code under a stated task.
 ---
 
@@ -35,7 +36,7 @@ adjacent code unless the task requires it.
 | "I'll clean up this file while I'm here" | Unrequested refactors hide the real change |
 | "Tests are probably fine" | Probably is not verified |
 | "Just one more dependency" | Prefer the standard library or an existing dependency |
-| "It's only an edge case" | Empty, null, timeout, and unauthorised are the common cases |
+| "It's only an edge case" | Empty, null, timeout, and unauthorized are the common cases |
 
 ## Red Flags
 

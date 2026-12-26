@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Validate skills and registries
+        run: python3 scripts/validate.py
+      - name: Check calibration cases
+        run: python3 run_tests.py
+      - name: Smoke-test installer in a throwaway HOME
+        run: |
+          bash -n scripts/install.sh
+          export HOME="$RUNNER_TEMP/home"
+          mkdir -p "$HOME/.claude"
+          printf 'my own instructions\n' > "$HOME/.claude/CLAUDE.md"
+          bash scripts/install.sh
+          test "$(cat "$HOME/.claude/CLAUDE.md")" = "my own instructions"
+          test -L "$HOME/.claude/skills"
+          test -L "$HOME/.claude/AGENTS.md"
+          bash scripts/install.sh --uninstall
+          test ! -L "$HOME/.claude/skills"
+          test "$(cat "$HOME/.claude/CLAUDE.md")" = "my own instructions"

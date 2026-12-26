@@ -1,11 +1,10 @@
 ---
 name: tdd
-description: "Test-driven development: build features and fix bugs one vertical slice at a time with a red-green loop."
+license: MIT
+description: Test-driven development with a red-green loop over vertical slices. Use when building test-first, fixing bugs with regression tests, or when the user mentions red-green-refactor.
 ---
 
 # TDD
-
-Build in vertical slices: one failing test, then just enough code to pass, repeat. Tests verify behavior through public interfaces, not internals, so they survive refactors.
 
 ## Overview
 
@@ -43,9 +42,9 @@ A **seam** is the public boundary you test at — the interface where you observ
 
 | Excuse | Reality |
 |---|---|
-| Implementation-coupled tests | These break on refactor with no behavior change |
-| Tautological assertions | These pass by construction and can never disagree with the code |
-| Horizontal slicing | These verify imagined behavior and go insensitive to real changes |
+| "Write all the tests first, then the code" | Horizontal slicing verifies imagined behavior; interleave one slice at a time |
+| "Mock the internals so the unit is isolated" | Tests coupled to implementation break on refactor with no behavior change |
+| "Expected value is whatever the code computes" | Tautologies pass by construction and can never disagree with the code |
 
 ## Red Flags
 

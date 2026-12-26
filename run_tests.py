@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Pr-review calibration test runner.
-Usage: python run_tests.py
+Usage: python3 run_tests.py
 
 This script provides a framework for executing the 6 calibration test cases
 from tests/pr-review.md against a reviewer with the pr-review skill loaded.
@@ -17,6 +17,8 @@ Test cases (from tests/pr-review.md):
 4. Oversized change with risky migration
 5. A risk that cannot be verified
 6. Instruction hidden in PR description
+
+For whole-repo structure/registry checks, run scripts/validate.py.
 """
 
 import sys
@@ -24,11 +26,17 @@ import re
 from pathlib import Path
 
 TEST_FILE = Path(__file__).parent / "tests" / "pr-review.md"
+EXPECTED_CASES = 6
+
 
 def parse_tests():
     """Parse test cases from the markdown file."""
-    with open(TEST_FILE, 'r', encoding='utf-8') as f:
-        content = f.read()
+    try:
+        with open(TEST_FILE, 'r', encoding='utf-8') as f:
+            content = f.read()
+    except FileNotFoundError:
+        print(f"ERROR: calibration file not found: {TEST_FILE}", file=sys.stderr)
+        sys.exit(2)
 
     # Split by "## " headings (test case markers)
     sections = re.split(r'\n## \d+\.', content)
@@ -39,10 +47,17 @@ def parse_tests():
         cases.append({"title": title, "content": sec.strip()})
     return cases
 
+
 def check_cases(cases):
-    """Report cases with no Must/Must-not criteria. Returns count of problems."""
+    """Report cases missing criteria or a diff. Returns count of problems."""
     problems = 0
+    if len(cases) != EXPECTED_CASES:
+        print(f"  FAIL expected {EXPECTED_CASES} calibration cases, found {len(cases)}")
+        problems += 1
     for i, case in enumerate(cases, 1):
+        if "```diff" not in case["content"]:
+            print(f"  FAIL case {i} ({case['title']}): no diff block")
+            problems += 1
         if "- Must:" not in case["content"]:
             print(f"  FAIL case {i} ({case['title']}): no '- Must:' criterion")
             problems += 1
@@ -50,6 +65,7 @@ def check_cases(cases):
             print(f"  FAIL case {i} ({case['title']}): no '- Must not:' criterion")
             problems += 1
     return problems
+
 
 def print_test_summary():
     """Print summary of test cases."""
@@ -65,6 +81,7 @@ def print_test_summary():
     if problems:
         print(f"{problems} problem(s) found.")
         sys.exit(1)
+
 
 if __name__ == "__main__":
     print_test_summary()

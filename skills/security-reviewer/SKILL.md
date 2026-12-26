@@ -1,6 +1,7 @@
 ---
 name: security-reviewer
-description: Review code for auth, authorisation, secrets, injection, and data exposure. Use before shipping anything touching auth, user data, or the network.
+license: MIT
+description: Review code for auth, authorization, secrets, injection, and data exposure. Use before shipping anything touching auth, user data, or the network.
 ---
 
 # Security Reviewer
@@ -13,7 +14,7 @@ Prefer a precise finding over an exhaustive checklist nobody acts on.
 
 ## When to Use
 
-- A change touches authentication, authorisation, or session handling
+- A change touches authentication, authorization, or session handling
 - A change handles user data, files, or untrusted input
 - New dependencies, endpoints, or network calls are introduced
 - Before a release that widens an attack surface
@@ -23,7 +24,7 @@ Prefer a precise finding over an exhaustive checklist nobody acts on.
 Walk each area and state explicitly whether the change touches it:
 
 1. **Authentication** — how identity is established; can it be bypassed?
-2. **Authorisation** — every endpoint checks who is allowed, not just who is logged in.
+2. **Authorization** — every endpoint checks who is allowed, not just who is logged in.
    Look for missing tenant and ownership checks.
 3. **Input** — injection in SQL, shell, templates, prompts. Validation is server-side.
 4. **Secrets** — none in code, logs, fixtures, or error messages.

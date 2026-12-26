@@ -1,8 +1,7 @@
 {
   "name": "pragmaplaybook",
   "owner": {
-    "name": "Hasit Bhatt",
-    "email": "hasit.p.bhatt@gmail.com"
+    "name": "Hasit Bhatt"
   },
   "description": "Pragmatic agent skills for real engineering workflows: PR reviews, system design interviews, debugging, TDD, incident response, and more.",
   "plugins": [
@@ -10,6 +9,12 @@
       "name": "pragmaplaybook-skills",
       "source": "./",
       "description": "Agent skills for PR reviews, interviews, debugging, TDD, incident response, and more.",
+      "version": "1.2.0",
+      "author": {
+        "name": "Hasit Bhatt",
+        "url": "https://github.com/hasitpbhatt"
+      },
+      "homepage": "https://github.com/hasitpbhatt/pragmaplaybook",
       "category": "engineering",
       "keywords": [
         "pr-review",
@@ -17,7 +22,23 @@
         "coding-interview",
         "debugging",
         "tdd",
-        "incident-response"
+        "incident-response",
+        "learning",
+        "wayfinder",
+        "grill",
+        "retro",
+        "skills",
+        "product-strategist",
+        "ux-researcher",
+        "ux-designer",
+        "founder",
+        "data-analyst",
+        "critic",
+        "security-reviewer",
+        "growth-marketer",
+        "qa-engineer",
+        "engineer",
+        "debug"
       ]
     }
   ]

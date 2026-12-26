@@ -16,4 +16,4 @@ Instances of abusive, harassing, or otherwise unacceptable behavior may be repor
 
 ## Attribution
 
-Adapted from the [Contributor Covenant](https://www.contributor-covenant.org), version 2.1.
+Condensed from the [Contributor Covenant, version 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct.html). Enforcement responses are proportionate to the severity of the incident, from a private correction request to a permanent ban for egregious or repeated abuse.
